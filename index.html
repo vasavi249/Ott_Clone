@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Flix - Premium Streaming OTT Clone</title>
+    <meta name="description" content="Stream Flix is a premium OTT streaming clone, providing movies, TV web series, kids, and sports replays in ultra high definition.">
+    <!-- Google Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- FontAwesome icons library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Unified CSS Design Tokens Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Premium Loading Overlay Page Loader -->
+    <div id="loading-screen">
+        <div class="spinner spinner-glow"></div>
+        <p>Initializing Stream Flix</p>
+    </div>
+
+    <!-- Sticky Glassmorphic Header Navbar Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img class="logo-img" src="file:///C:/Users/gorla/.gemini/antigravity-ide/brain/40043da9-8275-47ab-ab8b-d50943437fcc/gv_logo_glass_1783011428203.png" alt="GV Logo" style="height: 40px; width: auto; object-fit: contain;">
+            </a>
+            
+            <!-- Mobile Toggle Hamburger Drawer -->
+            <button class="hamburger" aria-label="Toggle Navigation Drawer">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation Lists -->
+            <nav class="nav-menu-wrapper">
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">Movies</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">TV Shows</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">Web Series</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">Sports</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">Kids</a></li>
+                    <li class="nav-item"><a href="my-list.html" class="nav-link">My List</a></li>
+                </ul>
+            </nav>
+
+            <!-- Navigation Controls actions -->
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn" aria-label="Search Library"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Large Autoplay Hero Slider Banner Section -->
+    <section class="hero-slider-container">
+        <!-- Injected dynamically via js/slider.js -->
+    </section>
+
+    <!-- Content Sections Dynamic Categories Row grids -->
+    <main id="dashboard-rows">
+        <!-- Injected dynamically via js/app.js -->
+    </main>
+
+    <!-- Scroll to Top arrow button -->
+    <button id="scroll-to-top" aria-label="Scroll to Top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Premium styled multi-column footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1 About -->
+                <div class="footer-col footer-col-about">
+                    <img src="images/gv_logo.png" alt="GV Logo" style="height: 45px; width: auto; object-fit: contain; margin-bottom: 1rem;">
+                    <p>Experience ultra premium cinema and live sports streaming anywhere, anytime. Browse hundreds of blockbusters, TV series, and independent originals.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Col 2 Category links -->
+                <div class="footer-col">
+                    <h3>Explore Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trending Blockbusters</a></li>
+                        <li><a href="index.html">Latest Movies</a></li>
+                        <li><a href="index.html">TV Show Originals</a></li>
+                        <li><a href="index.html">Kids & Family Content</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 Support desk links -->
+                <div class="footer-col">
+                    <h3>Support Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ Section</a></li>
+                        <li><a href="#">Help Center Desk</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Redeem Gift Voucher</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 Agreements -->
+                <div class="footer-col">
+                    <h3>Corporate Office</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Agreements</a></li>
+                        <li><a href="#">Privacy Agreement</a></li>
+                        <li><a href="#">Cookie Policies</a></li>
+                        <li><a href="#">Stream Flix Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stream Flix Corporation. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Legal Agreement</a>
+                    <a href="#">Investor Affairs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Developer Visual Test Suite Widget -->
+    <button class="dev-test-trigger" id="dev-test-btn-trigger" title="Developer Test Suite">
+        <i class="fas fa-flask"></i>
+    </button>
+
+    <div class="dev-test-panel" id="dev-test-panel-widget">
+        <div class="dev-test-header">
+            <h3><i class="fas fa-shield-halved" style="color: var(--accent);"></i> Test Dashboard</h3>
+            <div class="actions">
+                <button class="dev-test-btn" id="btn-run-widget-tests">Run Tests</button>
+                <button class="dev-test-close" id="btn-close-widget-tests"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="dev-test-body" id="dev-test-widget-results">
+            <!-- Dynamic Test Items -->
+        </div>
+        <div class="dev-test-footer" id="dev-test-widget-footer">
+            <span>Passes: 0</span>
+            <span>Fails: 0</span>
+        </div>
+    </div>
+
+    <style>
+        .dev-test-trigger {
+            position: fixed;
+            bottom: 5.5rem;
+            right: 2rem;
+            z-index: 1000;
+            background: var(--accent);
+            box-shadow: 0 4px 14px var(--accent-glow);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+        .dev-test-trigger:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: #9d4edd;
+        }
+        .dev-test-panel {
+            position: fixed;
+            bottom: 9.5rem;
+            right: 2rem;
+            width: 380px;
+            max-height: 450px;
+            background: rgba(15, 15, 20, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+        .dev-test-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dev-test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .dev-test-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+        }
+        .dev-test-header .actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .dev-test-btn {
+            background: var(--primary);
+            border: none;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            color: #fff;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .dev-test-btn:hover {
+            background: #ff1f29;
+        }
+        .dev-test-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .dev-test-close:hover {
+            color: #fff;
+        }
+        .dev-test-body {
+            padding: 1rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .dev-test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 0.85rem;
+        }
+        .dev-test-item:last-child {
+            border-bottom: none;
+        }
+        .dev-test-item-name {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .dev-test-item-status {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .dev-test-item-status.pass {
+            color: #22c55e;
+        }
+        .dev-test-item-status.fail {
+            color: #ef4444;
+        }
+        .dev-test-footer {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const trigger = document.getElementById("dev-test-btn-trigger");
+            const panel = document.getElementById("dev-test-panel-widget");
+            const closeBtn = document.getElementById("btn-close-widget-tests");
+            const runBtn = document.getElementById("btn-run-widget-tests");
+            const resultsBox = document.getElementById("dev-test-widget-results");
+            const footerBox = document.getElementById("dev-test-widget-footer");
+
+            // Toggle Panel Open/Close
+            if (trigger && panel) {
+                trigger.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    panel.classList.toggle("active");
+                    if (panel.classList.contains("active")) {
+                        renderWidgetResults(window.testResults);
+                    }
+                });
+            }
+
+            if (closeBtn && panel) {
+                closeBtn.addEventListener("click", () => {
+                    panel.classList.remove("active");
+                });
+            }
+
+            // Click outside closes panel
+            document.addEventListener("click", (e) => {
+                if (panel && panel.classList.contains("active") && !panel.contains(e.target) && e.target !== trigger && !trigger.contains(e.target)) {
+                    panel.classList.remove("active");
+                }
+            });
+
+            // Trigger execution
+            if (runBtn) {
+                runBtn.addEventListener("click", () => {
+                    runBtn.disabled = true;
+                    runBtn.textContent = "Running...";
+                    setTimeout(() => {
+                        if (window.runTestsSuite) {
+                            const res = window.runTestsSuite();
+                            renderWidgetResults(res);
+                        }
+                        runBtn.disabled = false;
+                        runBtn.textContent = "Run Tests";
+                    }, 500);
+                });
+            }
+
+            // Render function
+            function renderWidgetResults(summary) {
+                if (!summary || !resultsBox || !footerBox) {
+                    if (resultsBox) {
+                        resultsBox.innerHTML = `<p style="color: var(--text-dim); text-align:center; padding: 1.5rem;">No test history found. Click 'Run Tests' to execute.</p>`;
+                    }
+                    return;
+                }
+
+                resultsBox.innerHTML = summary.results.map(r => `
+                    <div class="dev-test-item">
+                        <span class="dev-test-item-name">${r.name}</span>
+                        <span class="dev-test-item-status ${r.passed ? 'pass' : 'fail'}">
+                            <i class="fas ${r.passed ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                            ${r.passed ? 'PASS' : 'FAIL'}
+                        </span>
+                    </div>
+                `).join("");
+
+                footerBox.innerHTML = `
+                    <span style="color: #22c55e;">Passes: ${summary.passCount}</span>
+                    <span style="color: ${summary.failCount > 0 ? '#ef4444' : 'var(--text-dim)'};">Fails: ${summary.failCount}</span>
+                `;
+            }
+
+            // Listen for window tests completed event
+            window.addEventListener("testsComplete", (e) => {
+                renderWidgetResults(e.detail);
+            });
+
+            // Initial load check
+            setTimeout(() => {
+                if (window.testResults) {
+                    renderWidgetResults(window.testResults);
+                }
+            }, 800);
+        });
+    </script>
+
+    <!-- Core Modular Logic scripts -->
+    <script src="js/storage.js?v=6"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/slider.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+    <script src="js/tests.js"></script>
+</body>
+</html>

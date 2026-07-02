@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Stream Flix</title>
+    <meta name="description" content="View settings, watch history, profile avatars, and lists inside your Stream Flix dashboard.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .profile-hero {
+            padding-top: 8rem;
+            padding-bottom: 3rem;
+            background: linear-gradient(to bottom, rgba(138, 43, 226, 0.15) 0%, transparent 100%);
+        }
+
+        .profile-header-card {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .large-avatar-display {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-darker);
+        }
+
+        .large-avatar-display svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-title-info h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-title-info p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Profile details forms & tabs grid */
+        .profile-layout-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .profile-settings-panel {
+            padding: 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settings-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .avatar-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-option {
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: var(--transition-fast);
+            aspect-ratio: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .avatar-option.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+            transform: scale(1.1);
+        }
+
+        .avatar-option svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .profile-input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-input-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .profile-input-group input:disabled {
+            color: var(--text-dim);
+            cursor: not-allowed;
+        }
+
+        .btn-settings-save {
+            width: 100%;
+            padding: 0.85rem;
+            font-weight: 600;
+            border: none;
+            margin-top: 1rem;
+        }
+
+        /* History & list details panel */
+        .profile-content-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .history-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.75rem;
+        }
+
+        .history-header-row h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .btn-clear-history {
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            background: rgba(229, 9, 20, 0.15);
+            border-color: rgba(229, 9, 20, 0.3);
+            color: var(--primary);
+        }
+
+        .btn-clear-history:hover {
+            background: var(--primary);
+            color: var(--text-main);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .history-table-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th, .history-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .history-table th {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .history-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .history-poster-mini {
+            width: 45px;
+            height: 60px;
+            border-radius: 4px;
+            object-fit: cover;
+            border: 1px solid var(--glass-border);
+        }
+
+        .history-item-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .history-item-genre {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .history-table tbody tr {
+            transition: var(--transition-fast);
+        }
+
+        .history-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .empty-history-text {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .empty-history-text i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            .profile-layout-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-hero {
+                padding-top: 6rem;
+            }
+            .profile-header-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+            .history-table th:nth-child(3),
+            .history-table td:nth-child(3) {
+                display: none; /* Hide date on small screen widths */
+            }
+        }
+
+        /* Custom Premium Overlay Dialogs */
+        .custom-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(8, 8, 11, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .custom-modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .custom-modal-box {
+            width: 90%;
+            max-width: 420px;
+            padding: 2.25rem 2rem;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-lg), 0 0 30px rgba(0,0,0,0.6);
+        }
+        .custom-modal-overlay.active .custom-modal-box {
+            transform: scale(1);
+        }
+        .modal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #fff;
+        }
+        .modal-message {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .modal-actions-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .modal-actions-row button {
+            padding: 0.65rem 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple loading screen -->
+    <div id="loading-screen">
+        <div class="spinner spinner-glow"></div>
+        <p>Loading Profile</p>
+    </div>
+
+    <!-- Sticky Header Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/gv_logo.png" alt="GV Logo" style="height: 40px; width: auto; object-fit: contain;">
+            </a>
+            
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Movies</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">TV Shows</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Web Series</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Sports</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Kids</a></li>
+                <li class="nav-item"><a href="my-list.html" class="nav-link">My List</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-hero container">
+        
+        <!-- Header Visual Card -->
+        <div class="profile-header-card fade-in">
+            <div id="user-avatar-display" class="large-avatar-display">
+                <!-- Large SVG avatar injection -->
+            </div>
+            <div class="profile-title-info">
+                <h1 id="user-display-name">Active User</h1>
+                <p id="user-display-email">user@domain.com</p>
+            </div>
+        </div>
+
+        <!-- Account Layout split Grid -->
+        <div class="profile-layout-grid">
+            
+            <!-- Settings panel -->
+            <section class="profile-settings-panel fade-in">
+                <h2 class="settings-heading">Account Info</h2>
+                
+                <div class="profile-input-group">
+                    <label>Choose Avatar Profile</label>
+                    <div class="avatar-selection-grid" id="avatar-picker">
+                        <!-- Procedural Selection Options -->
+                    </div>
+                </div>
+
+                <form id="settings-form">
+                    <div class="profile-input-group">
+                        <label for="settings-name">Name</label>
+                        <input type="text" id="settings-name" required>
+                    </div>
+                    <div class="profile-input-group">
+                        <label for="settings-email">Email Address</label>
+                        <input type="email" id="settings-email" disabled>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-settings-save">Save Settings</button>
+                </form>
+            </section>
+
+            <!-- Dashboard lists and history logs -->
+            <section class="profile-content-panel fade-in">
+                
+                <!-- Watch History log list -->
+                <div>
+                    <div class="history-header-row">
+                        <h2>Watch History</h2>
+                        <button id="btn-history-clear" class="btn btn-secondary btn-clear-history"><i class="fas fa-trash-alt"></i> Clear All</button>
+                    </div>
+                    
+                    <div class="history-table-container">
+                        <table class="history-table" id="history-log-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Watched Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-rows">
+                                <!-- History tr records rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Continue watching visual rows container -->
+                <div>
+                    <div class="history-header-row" style="margin-bottom: 2rem;">
+                        <h2>Continue Streaming</h2>
+                    </div>
+                    <div class="cards-scroll-wrapper">
+                        <div id="profile-continue-rows" class="cards-container">
+                            <!-- Cards continue injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Scroll to Top arrow -->
+    <button id="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Premium Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-col-about">
+                    <img src="images/gv_logo.png" alt="GV Logo" style="height: 45px; width: auto; object-fit: contain; margin-bottom: 1rem;">
+                    <p>Experience ultra premium cinema and live sports streaming anywhere, anytime. Browse hundreds of blockbusters, TV series, and independent originals.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Explore Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trending Blockbusters</a></li>
+                        <li><a href="index.html">Latest Movies</a></li>
+                        <li><a href="index.html">TV Show Originals</a></li>
+                        <li><a href="index.html">Kids & Family Content</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ Section</a></li>
+                        <li><a href="#">Help Center Desk</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Redeem Gift Voucher</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Corporate Office</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Agreements</a></li>
+                        <li><a href="#">Privacy Agreement</a></li>
+                        <li><a href="#">Cookie Policies</a></li>
+                        <li><a href="#">Stream Flix Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stream Flix Corporation. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Legal Agreement</a>
+                    <a href="#">Investor Affairs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Custom Theme Modals for Alert & Confirm replacements -->
+    <div id="custom-modal-overlay" class="custom-modal-overlay">
+        <!-- Confirm Modal Box -->
+        <div id="custom-confirm-box" class="custom-modal-box glass-panel" style="display: none;">
+            <h3 class="modal-title"><i class="fas fa-circle-question" style="color: var(--accent);"></i> Confirm Action</h3>
+            <p id="custom-confirm-message" class="modal-message">Are you sure you want to proceed?</p>
+            <div class="modal-actions-row">
+                <button id="modal-confirm-cancel" class="btn btn-secondary">Cancel</button>
+                <button id="modal-confirm-accept" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+        
+        <!-- Alert Modal Box -->
+        <div id="custom-alert-box" class="custom-modal-box glass-panel" style="display: none;">
+            <h3 class="modal-title"><i class="fas fa-circle-check" style="color: var(--primary);"></i> Notification</h3>
+            <p id="custom-alert-message" class="modal-message">Operation completed successfully.</p>
+            <div class="modal-actions-row">
+                <button id="modal-alert-ok" class="btn btn-primary" style="min-width: 100px;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById("loading-screen");
+            if (loader) {
+                setTimeout(() => {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

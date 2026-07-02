@@ -1,0 +1,289 @@
+/*
+ * Cards.css - Horizontal Rows & Zooming Movie/Series Cards
+ */
+
+.category-row {
+    position: relative;
+    margin: 3.5rem 0;
+    padding: 0 5%;
+}
+
+.row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.row-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.row-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    background-color: var(--primary);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.row-nav-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.row-nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.row-nav-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Horizontal scrolling wrapper */
+.cards-scroll-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.cards-container {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 0.75rem 0.25rem 1.5rem;
+    scrollbar-width: none; /* Firefox */
+}
+
+.cards-container::-webkit-scrollbar {
+    display: none; /* Safari/Chrome */
+}
+
+/* Movie Card layout */
+.movie-card {
+    flex: 0 0 200px;
+    aspect-ratio: 2 / 3;
+    position: relative;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background-color: var(--bg-darker);
+}
+
+.movie-card:hover {
+    transform: scale(1.08) translateY(-6px);
+    box-shadow: var(--shadow-lg), 0 10px 25px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+.card-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover .card-poster {
+    transform: scale(1.03);
+}
+
+/* Glassmorphic Overlay Details on Hover */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(8, 8, 11, 0.85) 0%, rgba(8, 8, 11, 0.35) 30%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    transition: background 0.3s ease-in-out;
+    z-index: 2;
+}
+
+.movie-card:hover .card-overlay {
+    background: linear-gradient(to top, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.65) 45%, rgba(10, 10, 15, 0.15) 100%);
+}
+
+.card-meta-row,
+.card-actions {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                margin 0.3s ease;
+    margin-bottom: 0;
+}
+
+.movie-card:hover .card-meta-row {
+    opacity: 1;
+    max-height: 24px;
+    transform: translateY(0);
+    margin-bottom: 0.75rem;
+}
+
+.movie-card:hover .card-actions {
+    opacity: 1;
+    max-height: 40px;
+    transform: translateY(0);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.35rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.card-rating {
+    background: var(--primary);
+    color: var(--text-main);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.card-genre {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.card-play-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: var(--transition-fast);
+}
+
+.card-play-btn:hover {
+    transform: scale(1.15);
+    background-color: var(--primary);
+    color: var(--text-main);
+}
+
+.card-wishlist-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: var(--transition-fast);
+    backdrop-filter: blur(5px);
+}
+
+.card-wishlist-btn:hover,
+.card-wishlist-btn.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(229, 9, 20, 0.1);
+}
+
+/* Continue Watching Progress Bar Overlay */
+.card-progress-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 3;
+}
+
+.card-progress-bar {
+    height: 100%;
+    background: var(--primary);
+    box-shadow: 0 0 6px var(--primary-glow);
+    width: 0%;
+}
+
+@media (max-width: 768px) {
+    .category-row {
+        margin: 2rem 0;
+    }
+    .movie-card {
+        flex: 0 0 140px;
+    }
+    .row-title {
+        font-size: 1.2rem;
+    }
+    .row-nav-buttons {
+        display: none;
+    }
+    .card-overlay {
+        padding: 0.75rem;
+    }
+    .card-title {
+        font-size: 0.85rem;
+    }
+    .card-meta-row {
+        font-size: 0.65rem;
+        margin-bottom: 0.5rem;
+    }
+    .card-play-btn, .card-wishlist-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 0.7rem;
+    }
+}

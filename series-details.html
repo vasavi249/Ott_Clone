@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Flix - Series Details</title>
+    <meta name="description" content="Watch original series, view full season details, and select episodes to play instantly.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .details-hero {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            min-height: 450px;
+            background-color: var(--bg-darker);
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .details-backdrop-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .details-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--bg-dark) 0%, rgba(15, 15, 20, 0.4) 70%, rgba(15, 15, 20, 0.8) 100%),
+                        linear-gradient(to right, var(--bg-dark) 0%, transparent 100%);
+            z-index: 2;
+        }
+
+        .details-meta-container {
+            position: relative;
+            z-index: 3;
+            margin-bottom: -3rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2.5rem;
+            align-items: end;
+        }
+
+        .details-poster-box {
+            aspect-ratio: 2/3;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg), 0 0 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            z-index: 4;
+            background: var(--bg-darker);
+        }
+
+        .details-poster-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-info-box {
+            padding-bottom: 1.5rem;
+        }
+
+        .details-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .details-title-header {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .details-action-row {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Description / Cast content styles */
+        .details-body-wrapper {
+            padding-top: 6rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 4rem;
+        }
+
+        .details-overview-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .details-overview-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .details-sidebar {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-meta-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-meta-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-meta-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.35rem;
+        }
+
+        .sidebar-meta-value {
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Episodes Section styles */
+        .episodes-section {
+            margin-top: 4rem;
+        }
+
+        .episodes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .episodes-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .season-selector {
+            padding: 0.6rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: var(--border-radius-xl);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .season-selector:focus {
+            border-color: var(--primary);
+        }
+
+        .episodes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .episode-card {
+            display: grid;
+            grid-template-columns: 80px 220px 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .episode-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-focus);
+            transform: scale(1.01) translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .episode-number-badge {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-dim);
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+
+        .episode-card:hover .episode-number-badge {
+            color: var(--primary);
+        }
+
+        .episode-thumb-box {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            background-color: var(--bg-darker);
+            border: 1px solid var(--glass-border);
+        }
+
+        .episode-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .episode-thumb-play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .episode-card:hover .episode-thumb-play-overlay {
+            opacity: 1;
+        }
+
+        .episode-thumb-play-overlay i {
+            font-size: 1.5rem;
+            color: #fff;
+            transform: scale(0.8);
+            transition: var(--transition-fast);
+        }
+
+        .episode-card:hover .episode-thumb-play-overlay i {
+            transform: scale(1);
+        }
+
+        .episode-info h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .episode-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .episode-duration-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-left: 0.75rem;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 900px) {
+            .episode-card {
+                grid-template-columns: 50px 150px 1fr;
+                gap: 1.25rem;
+                padding: 1rem;
+            }
+            .episode-number-badge {
+                font-size: 1.6rem;
+            }
+            .episode-info h4 {
+                font-size: 1rem;
+            }
+            .episode-info p {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .episode-card {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                justify-items: center;
+                text-align: center;
+            }
+            .episode-number-badge {
+                display: none;
+            }
+            .episode-thumb-box {
+                width: 100%;
+                max-width: 260px;
+            }
+        }
+
+        /* Reviews Section Styles */
+        .reviews-layout-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 1.5rem;
+        }
+
+        .rating-stars-picker i {
+            transition: color 0.15s ease-in-out;
+        }
+
+        .rating-stars-picker i.active {
+            color: #fbbf24;
+        }
+
+        .review-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition-fast);
+        }
+
+        .review-card:hover {
+            border-color: var(--glass-border-focus);
+            background: var(--glass-bg-hover);
+        }
+
+        @media (max-width: 1024px) {
+            .reviews-layout-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple loading screen -->
+    <div id="loading-screen">
+        <div class="spinner spinner-glow"></div>
+        <p>Loading Series</p>
+    </div>
+
+    <!-- Sticky Header Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="file:///C:/Users/gorla/.gemini/antigravity-ide/brain/40043da9-8275-47ab-ab8b-d50943437fcc/gv_logo_glass_1783011428203.png" alt="GV Logo" style="height: 40px; width: auto; object-fit: contain;">
+            </a>
+            
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Movies</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">TV Shows</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Web Series</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Sports</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Kids</a></li>
+                <li class="nav-item"><a href="my-list.html" class="nav-link">My List</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Details Large Hero backdrop banner -->
+    <section class="details-hero">
+        <img id="details-backdrop" class="details-backdrop-img" src="" alt="backdrop">
+        <div class="details-hero-overlay"></div>
+    </section>
+
+    <!-- Details Metadata block (Overlap) -->
+    <main class="container">
+        <div class="details-meta-container fade-in">
+            <div class="details-poster-box">
+                <img id="details-poster" src="" alt="poster">
+            </div>
+            <div class="details-info-box">
+                <div class="details-badge-row">
+                    <span id="details-rating" class="hero-badge rating"><i class="fas fa-star" style="color: #fbbf24;"></i> 0.0</span>
+                    <span id="details-year" class="hero-badge">2026</span>
+                    <span id="details-duration" class="hero-badge">10 Episodes</span>
+                    <span id="details-type" class="hero-badge" style="text-transform: uppercase;">Series</span>
+                </div>
+                <h1 id="details-title" class="details-title-header">Series Title</h1>
+                <div id="details-genres" style="color: var(--text-muted); font-weight: 500; font-size: 1.05rem;">
+                    Genre 1 &bull; Genre 2
+                </div>
+                
+                <div class="details-action-row">
+                    <button id="btn-play-series" class="btn btn-primary"><i class="fas fa-play"></i> Play Episode 1</button>
+                    <button id="btn-details-wishlist" class="btn btn-secondary wishlist-toggle-btn" data-id="">
+                        <i class="fas fa-plus"></i> <span class="wishlist-text">My List</span>
+                    </button>
+                    <label class="autoplay-label" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--text-muted); cursor: pointer; user-select: none;">
+                        <input type="checkbox" id="autoplay-checkbox" style="accent-color: var(--primary); cursor: pointer; width: 18px; height: 18px;">
+                        Auto-play on Load
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description overview and cast sidebars -->
+        <div class="details-body-wrapper fade-in">
+            <article class="details-overview-text">
+                <h3>Synopsis Overview</h3>
+                <p id="details-overview">Series overview text description will load here dynamically based on the parsed url coordinates.</p>
+            </article>
+
+            <aside class="details-sidebar">
+                <div class="sidebar-meta-item">
+                    <div class="sidebar-meta-label">Director</div>
+                    <div id="details-director" class="sidebar-meta-value">Director Name</div>
+                </div>
+                <div class="sidebar-meta-item">
+                    <div class="sidebar-meta-label">Cast Members</div>
+                    <div id="details-cast" class="sidebar-meta-value">Actor 1, Actor 2, Actor 3</div>
+                </div>
+                <div class="sidebar-meta-item">
+                    <div class="sidebar-meta-label">Audio & Subtitle Tracks</div>
+                    <div class="sidebar-meta-value">English [Original], Spanish, French</div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Episodes Selector Grid Accordion -->
+        <section class="episodes-section fade-in">
+            <div class="episodes-header">
+                <h2>Episodes</h2>
+                <select class="season-selector" id="season-picker">
+                    <option value="1">Season 1</option>
+                    <option value="2">Season 2 (Locked)</option>
+                </select>
+            </div>
+
+            <div class="episodes-list" id="episodes-wrapper">
+                <!-- Episode card elements injected programmatically -->
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section fade-in" style="margin-top: 5rem;">
+            <div class="row-header" style="margin-bottom: 2rem;">
+                <h2 class="row-title">User Reviews</h2>
+            </div>
+            
+            <div class="reviews-layout-grid">
+                <!-- Write a Review Form -->
+                <div class="review-form-card glass-panel" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.25rem; font-size: 1.2rem;">Write a Review</h3>
+                    <form id="review-form">
+                        <div class="profile-input-group" style="margin-bottom: 1.25rem;">
+                            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Rating</label>
+                            <div class="rating-stars-picker" id="stars-picker" style="display: flex; gap: 0.5rem; font-size: 1.5rem; color: var(--text-dim); cursor: pointer;">
+                                <i class="far fa-star" data-value="1"></i>
+                                <i class="far fa-star" data-value="2"></i>
+                                <i class="far fa-star" data-value="3"></i>
+                                <i class="far fa-star" data-value="4"></i>
+                                <i class="far fa-star" data-value="5"></i>
+                            </div>
+                        </div>
+                        <div class="profile-input-group">
+                            <label for="review-text" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Your Review</label>
+                            <textarea id="review-text" rows="4" style="width: 100%; padding: 0.85rem 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: var(--border-radius-sm); color: var(--text-main); font-family: 'Inter', sans-serif; resize: none; font-size: 0.95rem;" placeholder="Share your thoughts about this title..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; margin-top: 1rem;"><i class="fas fa-paper-plane"></i> Submit Review</button>
+                    </form>
+                </div>
+
+                <!-- Reviews list -->
+                <div class="reviews-list-box">
+                    <div id="reviews-list-container">
+                        <!-- Reviews items loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related series lists carousel row -->
+        <div id="related-series-section" class="fade-in" style="margin-top: 5rem;">
+            <!-- Render related container dynamically -->
+        </div>
+
+    </main>
+
+    <div id="video-player-modal" class="video-player-modal">
+        <div class="player-container">
+            <!-- Poster image shown until first video frame — eliminates black screen -->
+            <img class="player-poster" id="player-poster-img" src="" alt="" aria-hidden="true" />
+            
+            <!-- YouTube Embed Container -->
+            <div id="player-youtube" class="player-youtube" style="display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 10;"></div>
+
+            <video id="html5-video" preload="auto" playsinline></video>
+
+            
+            <!-- Controls panel overlay -->
+            <div class="player-controls-overlay">
+                <!-- Header -->
+                <div class="player-header">
+                    <button class="player-back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span class="player-media-title">Media Title</span>
+                    <div style="width: 44px;"></div> <!-- spacer -->
+                </div>
+
+                <!-- Footer -->
+                <div class="player-footer">
+                    <!-- Progress Timeline seeks -->
+                    <div class="player-timeline-container">
+                        <div class="player-buffer-bar"></div>
+                        <div class="player-progress-filled"></div>
+                        <div class="player-time-tooltip">00:00</div>
+                    </div>
+
+                    <!-- Row Controls -->
+                    <div class="player-controls-row">
+                        <div class="player-ctrl-group">
+                            <button class="player-ctrl-btn play-pause-toggle"><i class="fas fa-play"></i></button>
+                            <button class="player-ctrl-btn volume-toggle"><i class="fas fa-volume-up"></i></button>
+                            <div class="player-volume-wrapper">
+                                <div class="player-volume-slider">
+                                    <div class="player-volume-filled"></div>
+                                </div>
+                            </div>
+                            <span class="player-time-label">00:00 / 00:00</span>
+                        </div>
+
+                        <div class="player-ctrl-group">
+                            <!-- Speed Selectors -->
+                            <div class="player-menu-container">
+                                <button class="player-ctrl-btn speed-menu-btn" title="Playback Speed"><i class="fas fa-gauge-high"></i></button>
+                                <ul class="player-menu-dropdown" id="speed-menu">
+                                    <li class="player-menu-item" data-speed="0.5">0.5x</li>
+                                    <li class="player-menu-item active" data-speed="1.0">Normal</li>
+                                    <li class="player-menu-item" data-speed="1.5">1.5x</li>
+                                    <li class="player-menu-item" data-speed="2.0">2x</li>
+                                </ul>
+                            </div>
+
+                            <!-- Quality selector -->
+                            <div class="player-menu-container">
+                                <button class="player-ctrl-btn quality-menu-btn" title="Streaming Quality"><i class="fas fa-sliders"></i></button>
+                                <ul class="player-menu-dropdown" id="quality-menu">
+                                    <li class="player-menu-item">1080p</li>
+                                    <li class="player-menu-item active">720p</li>
+                                    <li class="player-menu-item">480p</li>
+                                    <li class="player-menu-item">Auto</li>
+                                </ul>
+                            </div>
+
+                            <button class="player-ctrl-btn subtitle-toggle" title="Captions / Subtitles"><i class="fas fa-closed-captioning"></i></button>
+                            <button class="player-ctrl-btn pip-toggle" title="Picture in Picture"><i class="fas fa-compress"></i></button>
+                            <button class="player-ctrl-btn fullscreen-toggle" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading overlay spinner -->
+            <div class="player-center-controls">
+                <div class="player-status-spinner"></div>
+            </div>
+
+            <!-- Subtitle caption logs container -->
+            <div class="player-subtitles-overlay" style="display: none;">
+                <span class="player-subtitle-cue">Subtitles Text</span>
+            </div>
+            
+            <!-- Series auto next episode overlays -->
+            <div class="auto-next-overlay">
+                <div class="auto-next-box">
+                    <h3 style="font-weight: 700; font-size: 1.5rem;">Next Episode Starting In</h3>
+                    <div class="auto-next-countdown">5</div>
+                    <div style="display: flex; justify-content: center; gap: 1rem;">
+                        <button id="btn-auto-next-cancel" class="btn btn-secondary">Cancel</button>
+                        <button id="btn-auto-next-play" class="btn btn-primary">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top arrow -->
+    <button id="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Premium Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-col-about">
+                    <img src="images/gv_logo.png" alt="GV Logo" style="height: 45px; width: auto; object-fit: contain; margin-bottom: 1rem;">
+                    <p>Experience ultra premium cinema and live sports streaming anywhere, anytime. Browse hundreds of blockbusters, TV series, and independent originals.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Explore Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trending Blockbusters</a></li>
+                        <li><a href="index.html">Latest Movies</a></li>
+                        <li><a href="index.html">TV Show Originals</a></li>
+                        <li><a href="index.html">Kids & Family Content</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ Section</a></li>
+                        <li><a href="#">Help Center Desk</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Redeem Gift Voucher</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Corporate Office</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Agreements</a></li>
+                        <li><a href="#">Privacy Agreement</a></li>
+                        <li><a href="#">Cookie Policies</a></li>
+                        <li><a href="#">Stream Flix Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stream Flix Corporation. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Legal Agreement</a>
+                    <a href="#">Investor Affairs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.4.12/dist/hls.min.js"></script>
+    <script src="js/storage.js?v=6"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/player.js?v=6"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Ensure session (auto-login demo user if needed)
+            if (window.Database) Database.init();
+
+
+            // Parse URL Query Params
+            const params = new URLSearchParams(window.location.search);
+            const mediaId = params.get("id");
+            
+            if (!mediaId) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            const item = Database.getById(mediaId);
+            if (!item || item.type !== "series") {
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Hide Loader
+            const loader = document.getElementById("loading-screen");
+            if (loader) {
+                setTimeout(() => {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+                }, 400);
+            }
+
+            // Bind Elements values
+            document.getElementById("details-backdrop").src = item.backdrop;
+            document.getElementById("details-poster").src = item.poster;
+            document.getElementById("details-title").textContent = item.title;
+            document.getElementById("details-rating").innerHTML = `<i class="fas fa-star" style="color: #fbbf24;"></i> ${item.rating}`;
+            document.getElementById("details-year").textContent = item.releaseYear;
+            document.getElementById("details-duration").textContent = `${item.episodes ? item.episodes.length : 1} Episodes`;
+            document.getElementById("details-overview").textContent = item.description;
+            document.getElementById("details-director").textContent = item.director;
+            document.getElementById("details-cast").textContent = item.cast.join(", ");
+            document.getElementById("details-genres").innerHTML = item.genre.join(" &bull; ");
+
+            // Bind Wishlist toggle buttons datasets
+            const wishlistBtn = document.getElementById("btn-details-wishlist");
+            if (wishlistBtn) {
+                wishlistBtn.dataset.id = item.id;
+                const isInList = Database.isInWishlist(item.id);
+                if (isInList) {
+                    wishlistBtn.classList.add("active");
+                    wishlistBtn.querySelector("i").className = "fas fa-check";
+                    wishlistBtn.querySelector(".wishlist-text").textContent = "Added to List";
+                }
+            }
+
+            // Populate Episodes lists
+            const episodesWrapper = document.getElementById("episodes-wrapper");
+            const episodeList = item.episodes || [];
+            
+            if (episodesWrapper && episodeList.length > 0) {
+                episodesWrapper.innerHTML = episodeList.map((ep, idx) => `
+                    <div class="episode-card" data-index="${idx}">
+                        <div class="episode-number-badge">${String(idx + 1).padStart(2, '0')}</div>
+                        <div class="episode-thumb-box">
+                            <img src="${ep.thumbnail || item.backdrop || item.poster}" alt="${ep.title}">
+                            <div class="episode-thumb-play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="episode-info">
+                            <h4>${ep.title} <span class="episode-duration-pill"><i class="far fa-clock"></i> ${ep.duration}</span></h4>
+                            <p>${ep.overview || 'In this episode, conflicts rise and secrets are uncovered as characters navigate their obstacles.'}</p>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            // Render Related Series Section
+            const relatedSection = document.getElementById("related-series-section");
+            if (relatedSection) {
+                const relatedItems = Database.getByGenre(item.genre[0]).filter(m => m.id !== item.id && m.type === "series").slice(0, 10);
+                
+                if (relatedItems.length > 0) {
+                    const cardListHtml = relatedItems.map(m => `
+                        <div class="movie-card" data-id="${m.id}" onclick="window.location.href='series-details.html?id=${m.id}'">
+                            <img class="card-poster" src="${m.poster}" alt="${m.title}">
+                            <div class="card-overlay">
+                                <h3 class="card-title">${m.title}</h3>
+                                <div class="card-meta-row">
+                                    <span class="card-rating"><i class="fas fa-star" style="font-size: 8px;"></i> ${m.rating}</span>
+                                    <span>${m.releaseYear}</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="series-details.html?id=${m.id}" class="card-play-btn" onclick="event.stopPropagation();"><i class="fas fa-play"></i></a>
+                                    <button class="card-wishlist-btn wishlist-toggle-btn ${Database.isInWishlist(m.id) ? 'active' : ''}" data-id="${m.id}" onclick="event.stopPropagation();">
+                                        <i class="fas ${Database.isInWishlist(m.id) ? 'fa-check' : 'fa-plus'}"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join("");
+
+                    relatedSection.innerHTML = `
+                        <div class="category-row" style="padding: 0;">
+                            <div class="row-header">
+                                <h2 class="row-title">Related Web Series</h2>
+                                <div class="row-nav-buttons">
+                                    <button class="row-nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                                    <button class="row-nav-btn next"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="cards-scroll-wrapper">
+                                <div class="cards-container">
+                                    ${cardListHtml}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // Initialize Player Client
+            const player = new CustomPlayer("#video-player-modal", "#html5-video", ".player-media-title");
+            
+            // Bind Play button clicks (starts Episode 1)
+            document.getElementById("btn-play-series").addEventListener("click", () => {
+                player.loadMedia(item.id, item.title, "", episodeList, 0);
+            });
+
+            // Autoplay toggle setting
+            const autoplayCheckbox = document.getElementById("autoplay-checkbox");
+            const autoplayPref = localStorage.getItem("autoplay_preference") === "true";
+            if (autoplayCheckbox) {
+                autoplayCheckbox.checked = autoplayPref;
+                autoplayCheckbox.addEventListener("change", (e) => {
+                    localStorage.setItem("autoplay_preference", e.target.checked);
+                });
+            }
+
+            // Trigger Autoplay if saved preference is active or play=true in URL
+            if (autoplayPref || urlParams.get('play') === 'true') {
+                setTimeout(() => {
+                    document.getElementById("btn-play-series").click();
+                }, 400);
+            }
+
+            // Bind individual episode card clicks
+            if (episodesWrapper) {
+                episodesWrapper.querySelectorAll(".episode-card").forEach(card => {
+                    card.addEventListener("click", () => {
+                        const epIdx = parseInt(card.dataset.index);
+                        player.loadMedia(item.id, item.title, "", episodeList, epIdx);
+                    });
+                });
+            }
+
+            // --- Reviews Management ---
+            const reviewsContainer = document.getElementById("reviews-list-container");
+            const reviewForm = document.getElementById("review-form");
+            const starsPicker = document.getElementById("stars-picker");
+            let selectedRating = 5;
+
+            function renderReviews() {
+                if (!reviewsContainer) return;
+                const reviews = Database.getReviews(item.id);
+                
+                if (reviews.length === 0) {
+                    reviewsContainer.innerHTML = `<p style="color: var(--text-dim); text-align: center; padding: 2rem;">No reviews yet. Be the first to share your review!</p>`;
+                    return;
+                }
+
+                reviewsContainer.innerHTML = reviews.map(rev => `
+                    <div class="review-card">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.85rem; color: #fff;">
+                                    ${rev.name.charAt(0).toUpperCase()}
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 0.95rem; color: #fff;">${rev.name}</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-dim);">${rev.date}</div>
+                                </div>
+                            </div>
+                            <div style="color: #fbbf24; font-size: 0.85rem;">
+                                ${'<i class="fas fa-star"></i>'.repeat(rev.rating)}${'<i class="far fa-star"></i>'.repeat(5 - rev.rating)}
+                            </div>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">${rev.text}</p>
+                    </div>
+                `).join("");
+            }
+
+            if (starsPicker) {
+                const stars = starsPicker.querySelectorAll("i");
+                stars.forEach(star => {
+                    star.addEventListener("click", () => {
+                        const val = parseInt(star.dataset.value);
+                        selectedRating = val;
+                        
+                        stars.forEach((s, idx) => {
+                            if (idx < val) {
+                                s.className = "fas fa-star active";
+                            } else {
+                                s.className = "far fa-star";
+                            }
+                        });
+                    });
+                });
+                stars.forEach(s => s.className = "fas fa-star active");
+            }
+
+            if (reviewForm) {
+                reviewForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    
+                    const text = document.getElementById("review-text").value.trim();
+                    if (!text) return;
+                    
+                    const activeUsr = Database.getActiveUser();
+                    const reviewerName = activeUsr ? activeUsr.name : "Guest Critic";
+                    
+                    Database.addReview(item.id, reviewerName, selectedRating, text);
+                    document.getElementById("review-text").value = "";
+                    
+                    if (starsPicker) {
+                        const stars = starsPicker.querySelectorAll("i");
+                        stars.forEach(s => s.className = "fas fa-star active");
+                        selectedRating = 5;
+                    }
+                    
+                    renderReviews();
+                });
+            }
+
+            renderReviews();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ott-clone",
+  "version": "1.0.0",
+  "description": "Premium OTT streaming platform clone client",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve . -l 5000",
+    "start": "serve . -l 5000"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}

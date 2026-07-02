@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My List - Stream Flix</title>
+    <meta name="description" content="View and manage the movies, TV shows, and series saved to your watchlist.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .list-hero {
+            padding-top: 8rem;
+            min-height: 80vh;
+        }
+
+        .list-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .list-header-row h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .list-header-row h1::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background-color: var(--primary);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .list-count-badge {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--text-main);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--border-radius-xl);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .empty-list-box {
+            text-align: center;
+            padding: 6rem 2rem;
+            border: 1px dashed var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            background: var(--glass-bg);
+            max-width: 600px;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        .empty-list-box i {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dim);
+            display: block;
+        }
+
+        .empty-list-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-list-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple loading screen -->
+    <div id="loading-screen">
+        <div class="spinner spinner-glow"></div>
+        <p>Loading Watchlist</p>
+    </div>
+
+    <!-- Sticky Header Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/gv_logo.png" alt="GV Logo" style="height: 40px; width: auto; object-fit: contain;">
+            </a>
+            
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Movies</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">TV Shows</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Web Series</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Sports</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Kids</a></li>
+                <li class="nav-item"><a href="my-list.html" class="nav-link">My List</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="list-hero container">
+        
+        <!-- Header status info -->
+        <div class="list-header-row fade-in">
+            <h1>My Watchlist</h1>
+            <span id="watchlist-count" class="list-count-badge">0 Titles</span>
+        </div>
+
+        <!-- Saved cards listings -->
+        <div class="grid-container fade-in" id="watchlist-grid">
+            <!-- Wishlist cards items injected programmatically -->
+        </div>
+
+        <!-- Empty wishlist state message -->
+        <div id="watchlist-empty" class="empty-list-box fade-in">
+            <i class="fas fa-heart-broken"></i>
+            <h3>Your list is empty</h3>
+            <p>Save movies and TV shows to keep track of what you want to watch next. No subscription cards required!</p>
+            <a href="index.html" class="btn btn-primary"><i class="fas fa-play"></i> Start Browsing</a>
+        </div>
+
+    </main>
+
+    <!-- Scroll to Top arrow -->
+    <button id="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Premium Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-col-about">
+                    <img src="images/gv_logo.png" alt="GV Logo" style="height: 45px; width: auto; object-fit: contain; margin-bottom: 1rem;">
+                    <p>Experience ultra premium cinema and live sports streaming anywhere, anytime. Browse hundreds of blockbusters, TV series, and independent originals.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Explore Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trending Blockbusters</a></li>
+                        <li><a href="index.html">Latest Movies</a></li>
+                        <li><a href="index.html">TV Show Originals</a></li>
+                        <li><a href="index.html">Kids & Family Content</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ Section</a></li>
+                        <li><a href="#">Help Center Desk</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Redeem Gift Voucher</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Corporate Office</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Agreements</a></li>
+                        <li><a href="#">Privacy Agreement</a></li>
+                        <li><a href="#">Cookie Policies</a></li>
+                        <li><a href="#">Stream Flix Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stream Flix Corporation. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Legal Agreement</a>
+                    <a href="#">Investor Affairs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Ensure session (auto-login demo user if needed)
+            if (window.Database) Database.init();
+
+
+            // Hide loading loader
+            const loader = document.getElementById("loading-screen");
+            if (loader) {
+                setTimeout(() => {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+                }, 400);
+            }
+
+            const grid = document.getElementById("watchlist-grid");
+            const emptyBox = document.getElementById("watchlist-empty");
+            const countLabel = document.getElementById("watchlist-count");
+
+            function renderWatchlist() {
+                const listIds = Database.getWishlist();
+                countLabel.textContent = `${listIds.length} ${listIds.length === 1 ? 'Title' : 'Titles'}`;
+
+                if (listIds.length === 0) {
+                    grid.style.display = "none";
+                    emptyBox.style.display = "block";
+                    return;
+                }
+
+                grid.style.display = "grid";
+                emptyBox.style.display = "none";
+
+                // Build cards
+                grid.innerHTML = listIds.map(id => {
+                    const item = Database.getById(id);
+                    if (!item) return "";
+                    
+                    const detailLink = item.type === "series" ? `series-details.html?id=${item.id}` : `movie-details.html?id=${item.id}`;
+                    return `
+                        <div class="movie-card" data-id="${item.id}" onclick="window.location.href='${detailLink}'">
+                            <img class="card-poster" src="${item.poster}" alt="${item.title}">
+                            <div class="card-overlay">
+                                <h3 class="card-title">${item.title}</h3>
+                                <div class="card-meta-row">
+                                    <span class="card-rating"><i class="fas fa-star" style="font-size: 8px;"></i> ${item.rating}</span>
+                                    <span>${item.releaseYear}</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="${detailLink}" class="card-play-btn" onclick="event.stopPropagation();"><i class="fas fa-play"></i></a>
+                                    <button class="card-wishlist-btn wishlist-toggle-btn active" data-id="${item.id}" onclick="event.stopPropagation();">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // Listen to updates
+            window.addEventListener("wishlistUpdated", () => {
+                renderWatchlist();
+            });
+
+            renderWatchlist();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/*
+ * Responsive.css - Global Responsive Overrides and Typography Adjustments
+ */
+
+/* Medium Devices (Tablets, less than 992px) */
+@media (max-width: 991.98px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .nav-container {
+        padding: 1rem 1.5rem;
+    }
+}
+
+/* Small Devices (Landscape Phones, less than 768px) */
+@media (max-width: 767.98px) {
+    html {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 0 1.25rem;
+    }
+
+    .category-row {
+        margin: 2.5rem 0;
+        padding: 0 3%;
+    }
+}
+
+/* Extra Small Devices (Portrait Phones, less than 576px) */
+@media (max-width: 575.98px) {
+    html {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.9rem;
+    }
+}

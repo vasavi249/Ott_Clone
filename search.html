@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Movies & Series - Stream Flix</title>
+    <meta name="description" content="Search through our library of movies, TV shows, and original titles. Instant filtering and suggestions.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .search-hero {
+            padding-top: 8rem;
+            min-height: 80vh;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .search-input-field {
+            width: 100%;
+            padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: var(--border-radius-xl);
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            font-family: 'Outfit', 'Inter', sans-serif;
+        }
+
+        .search-input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+            background: rgba(20, 20, 28, 0.85);
+        }
+
+        .search-box-wrapper i.search-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        .search-clear-btn:hover {
+            color: var(--text-main);
+        }
+
+        /* Suggestions dropdown block */
+        .search-suggestions-dropdown {
+            position: absolute;
+            top: 105%;
+            left: 5%;
+            width: 90%;
+            background: rgba(15, 15, 22, 0.95);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+
+        .suggestion-item {
+            padding: 0.85rem 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 0.95rem;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .suggestion-item i {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* Search History tags */
+        .history-tags-wrapper {
+            margin-bottom: 2.5rem;
+        }
+
+        .search-labels-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-clear-search-history {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn-clear-search-history:hover {
+            text-decoration: underline;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag-pill {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.45rem 1rem;
+            border-radius: var(--border-radius-xl);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: var(--text-muted);
+        }
+
+        .tag-pill:hover {
+            border-color: var(--primary);
+            color: var(--text-main);
+            background: rgba(229, 9, 20, 0.05);
+        }
+
+        /* Results container grid */
+        .results-section h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-section h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .empty-results-box {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            border: 1px dashed var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            background: var(--glass-bg);
+            display: none;
+        }
+
+        .empty-results-box i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple loading screen -->
+    <div id="loading-screen">
+        <div class="spinner spinner-glow"></div>
+        <p>Loading Search</p>
+    </div>
+
+    <!-- Sticky Header Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/gv_logo.png" alt="GV Logo" style="height: 40px; width: auto; object-fit: contain;">
+            </a>
+            
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Movies</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">TV Shows</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Web Series</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Sports</a></li>
+                <li class="nav-item"><a href="index.html" class="nav-link">Kids</a></li>
+                <li class="nav-item"><a href="my-list.html" class="nav-link">My List</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="search.html" class="nav-btn"><i class="fas fa-search" style="color: var(--primary);"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="search-hero container">
+        
+        <!-- Search bar wrapper -->
+        <div class="search-box-wrapper fade-in">
+            <input type="text" id="search-query" class="search-input-field" placeholder="Search by movie title, genre, director or cast..." autocomplete="off">
+            <i class="fas fa-search search-icon"></i>
+            <button id="search-clear" class="search-clear-btn"><i class="fas fa-times"></i></button>
+            
+            <!-- Suggestions box dropdown -->
+            <div id="search-suggestions" class="search-suggestions-dropdown">
+                <!-- suggestion list items injected programmatically -->
+            </div>
+        </div>
+
+        <!-- Past Search History Tags -->
+        <div class="history-tags-wrapper fade-in" id="history-tags-panel">
+            <div class="search-labels-title">
+                <span>Recent Searches</span>
+                <button id="clear-search-history" class="btn-clear-search-history">Clear History</button>
+            </div>
+            <div class="tags-container" id="history-tags">
+                <!-- tags injected dynamically -->
+            </div>
+        </div>
+
+        <!-- Suggestive Categories Tags -->
+        <div class="history-tags-wrapper fade-in" style="margin-bottom: 4rem;">
+            <div class="search-labels-title">
+                <span>Trending Genres</span>
+            </div>
+            <div class="tags-container">
+                <span class="tag-pill genre-tag">Action</span>
+                <span class="tag-pill genre-tag">Sci-Fi</span>
+                <span class="tag-pill genre-tag">Thriller</span>
+                <span class="tag-pill genre-tag">Comedy</span>
+                <span class="tag-pill genre-tag">Drama</span>
+                <span class="tag-pill genre-tag">Romance</span>
+                <span class="tag-pill genre-tag">Sports</span>
+                <span class="tag-pill genre-tag">Kids</span>
+            </div>
+        </div>
+
+        <!-- Results listings -->
+        <section class="results-section fade-in">
+            <h2 id="results-label">Explore Content</h2>
+            
+            <!-- Grid list of results -->
+            <div class="grid-container" id="search-results-grid">
+                <!-- Cards injected programmatically -->
+            </div>
+
+            <!-- Empty State screen -->
+            <div id="no-results" class="empty-results-box">
+                <i class="fas fa-video-slash"></i>
+                <h3 style="font-weight: 700; font-size: 1.4rem; margin-bottom: 0.5rem; color: #fff;">No Matches Found</h3>
+                <p>We couldn't find anything matching your query. Try exploring alternative keywords!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scroll to Top arrow -->
+    <button id="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Premium Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-col-about">
+                    <img src="images/gv_logo.png" alt="GV Logo" style="height: 45px; width: auto; object-fit: contain; margin-bottom: 1rem;">
+                    <p>Experience ultra premium cinema and live sports streaming anywhere, anytime. Browse hundreds of blockbusters, TV series, and independent originals.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Explore Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trending Blockbusters</a></li>
+                        <li><a href="index.html">Latest Movies</a></li>
+                        <li><a href="index.html">TV Show Originals</a></li>
+                        <li><a href="index.html">Kids & Family Content</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ Section</a></li>
+                        <li><a href="#">Help Center Desk</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Redeem Gift Voucher</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Corporate Office</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Agreements</a></li>
+                        <li><a href="#">Privacy Agreement</a></li>
+                        <li><a href="#">Cookie Policies</a></li>
+                        <li><a href="#">Stream Flix Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stream Flix Corporation. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Legal Agreement</a>
+                    <a href="#">Investor Affairs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById("loading-screen");
+            if (loader) {
+                setTimeout(() => {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

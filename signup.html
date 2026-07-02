@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Stream Flix</title>
+    <meta name="description" content="Create a premium Stream Flix account and begin watching trending movies and TV shows instantly.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        body {
+            background: radial-gradient(circle at 10% 20%, #1a0b2e 0%, var(--bg-dark) 60%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .auth-header {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .auth-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem 2.5rem;
+            background: rgba(15, 15, 22, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(229, 9, 20, 0.1);
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group i.input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            pointer-events: none;
+            transition: var(--transition-fast);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.95rem 1rem 0.95rem 2.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .form-control:focus ~ i.input-icon {
+            color: var(--primary);
+        }
+
+        .btn-auth-submit {
+            width: 100%;
+            padding: 0.95rem;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+            border: none;
+        }
+
+        .btn-auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.5);
+        }
+
+        .auth-error-msg {
+            color: var(--primary);
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .auth-footer-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer-text a {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .auth-footer-text a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Registration Success Toast Modal */
+        #success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(10, 10, 15, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-box {
+            text-align: center;
+            max-width: 400px;
+            padding: 3rem 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #success-modal.active .success-box {
+            transform: scale(1);
+        }
+
+        .success-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.1);
+            border: 3px solid #22c55e;
+            color: #22c55e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+            animation: pulse-green 2s infinite;
+        }
+
+        .success-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .success-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple loading screen -->
+    <div id="loading-screen">
+        <div class="spinner spinner-glow"></div>
+        <p>Loading Experience</p>
+    </div>
+
+    <header class="auth-header">
+        <a href="index.html" class="logo">
+            <img src="images/gv_logo.png" alt="GV Logo" style="height: 40px; width: auto; object-fit: contain;">
+        </a>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card page-transition">
+            <h2 class="auth-title">Create Account</h2>
+            
+            <div id="error-box" class="auth-error-msg">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="error-text">Check credentials</span>
+            </div>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <input type="text" id="username" class="form-control" placeholder="Full Name" required autocomplete="name">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" class="form-control" placeholder="Email Address" required autocomplete="email">
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" class="form-control" placeholder="Password" required autocomplete="new-password">
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="confirm-password" class="form-control" placeholder="Confirm Password" required autocomplete="new-password">
+                    <i class="fas fa-shield-alt input-icon"></i>
+                </div>
+                <button type="submit" class="btn btn-primary btn-auth-submit">Register</button>
+            </form>
+
+            <div class="auth-footer-text">
+                Already registered? <a href="login.html">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Success Popup Overlay -->
+    <div id="success-modal">
+        <div class="success-box">
+            <div class="success-icon-wrapper">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="success-title">Account Created!</h3>
+            <p class="success-text">Welcome to Stream Flix. Redirecting you to home page...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/signup.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById("loading-screen");
+            if (loader) {
+                setTimeout(() => {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+                }, 400);
+            }
+        });
+    </script>
+</body>
+</html>
